@@ -105,13 +105,6 @@ class SearchConsole_Admin
             $this->version,
             true
         );
-        wp_enqueue_style(
-            $this->plugin_name . '-custom',
-            plugin_dir_url( __FILE__ ) . 'css/free.css',
-            array(),
-            $this->version,
-            'all'
-        );
     }
     
     public function enqueue_styles()
@@ -130,6 +123,13 @@ class SearchConsole_Admin
         wp_enqueue_style(
             $this->plugin_name . '-custom',
             plugin_dir_url( __FILE__ ) . 'css/searchconsole.css',
+            array(),
+            $this->version,
+            'all'
+        );
+        wp_enqueue_style(
+            $this->plugin_name . '-custom',
+            plugin_dir_url( __FILE__ ) . 'css/free.css',
             array(),
             $this->version,
             'all'
@@ -282,12 +282,17 @@ class SearchConsole_Admin
     public function my_custom_dashboard_widgets()
     {
         global  $wp_meta_boxes ;
-        wp_add_dashboard_widget( 'custom_help_widget', 'Search Console', array( $this, 'custom_dashboard_help' ) );
+        wp_add_dashboard_widget( 'custom_help_widget', 'Search Console', array( $this, 'custom_dashboard_gsc' ) );
     }
     
-    function custom_dashboard_help()
+    function custom_dashboard_gsc()
     {
         include_once 'partials/searchconsole-widget.php';
+    }
+    
+    function gsc_metabox()
+    {
+        include_once 'partials/searchconsole-metabox.php';
     }
     
     function validate_general( $input )
@@ -388,6 +393,110 @@ class SearchConsole_Admin
         
         update_option( $this->plugin_name . '-general', $options );
         return $options;
+    }
+    
+    /**
+     * Register meta box(es).
+     */
+    function gsc_register_meta_boxes()
+    {
+        add_meta_box(
+            'meta-box-id',
+            __( 'Search Console', 'searchconsole' ),
+            array( $this, 'gsc_metabox' ),
+            array( 'post', 'page' )
+        );
+    }
+    
+    function gsc_widget_js( $hook )
+    {
+        $screen = get_current_screen();
+        $checkVars = array( 'post', 'dashboard', 'page' );
+        
+        if ( in_array( $screen->id, $checkVars ) ) {
+            wp_enqueue_script( 'gsc_script-loader', 'https://www.gstatic.com/charts/loader.js' );
+            wp_enqueue_script( 'gsc_script-moment', 'https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.22.2/moment.min.js' );
+            wp_enqueue_script( 'gsc_script-gapi', 'https://apis.google.com/js/api.js' );
+            wp_enqueue_script( 'gsc_script-app', plugin_dir_url( __FILE__ ) . 'js/free.js' );
+        }
+    
+    }
+    
+    function gsc_adminbar_menu( $hook )
+    {
+        // Don't display notification in admin bar if it's disabled or the current user isn't an administrator
+        if ( !is_super_admin() || !is_admin_bar_showing() || is_admin() ) {
+            return;
+        }
+        global  $wp_admin_bar ;
+        $menu_id = 'gsc';
+        $menu = '<span>' . __( 'Clicks' ) . '</span>: <span id="gsc-clicks"></span> | ';
+        $menu .= '<span>' . __( 'Impressons' ) . '</span>: <span id="gsc-impressions"></span> | ';
+        $menu .= '<span>' . __( 'Position' ) . '</span>: <span id="gsc-position"></span> | ';
+        $menu .= '<span>' . __( 'CTR' ) . '</span>: <span id="gsc-ctr"></span> | ';
+        $wp_admin_bar->add_menu( array(
+            'id'    => $menu_id,
+            'title' => $menu,
+        ) );
+    }
+    
+    function gsc_adminbar_js( $hook )
+    {
+        // Don't display notification in admin bar if it's disabled or the current user isn't an administrator
+        if ( !is_super_admin() || !is_admin_bar_showing() || is_admin() ) {
+            return;
+        }
+        wp_enqueue_script(
+            'gsc_script-gapi',
+            'https://apis.google.com/js/api.js',
+            array(),
+            null,
+            true
+        );
+        wp_enqueue_script(
+            'gsc_script-app',
+            plugin_dir_url( __FILE__ ) . 'js/gsc-table.js',
+            array(),
+            null,
+            true
+        );
+    }
+    
+    function gsc_adminbar_token( $hook )
+    {
+        // Don't display notification in admin bar if it's disabled or the current user isn't an administrator
+        if ( !is_super_admin() || !is_admin_bar_showing() || is_admin() || $screen != 'edit-post' || $screen != 'edit-page' ) {
+            return;
+        }
+        $this->showToken();
+    }
+    
+    function gsc_table_token( $hook )
+    {
+        $screen = get_current_screen()->id;
+        // Don't display notification in admin bar if it's disabled or the current user isn't an administrator
+        if ( $screen == 'edit-post' || $screen == 'edit-page' ) {
+            $this->showToken();
+        }
+    }
+    
+    function showToken()
+    {
+        $options = $this->getOptionsAndRefreshToken();
+        $site = $options['site'];
+        ?>
+        <script type="text/javascript">
+
+            var access_token = "<?php 
+        echo  $options['token']['access_token'] ;
+        ?>";
+            var site = "<?php 
+        echo  $site ;
+        ?>";
+
+        </script>
+        
+        <?php 
     }
 
 }

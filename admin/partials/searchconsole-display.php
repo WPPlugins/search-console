@@ -36,7 +36,7 @@ if ( empty($options['site']) ) {
 <div id="searchconsole-app">
 
   <div class="searchconsole" class="container">
-    <div id="chart"></div>
+    <div id="gsc-chart"></div>
   </div>
   
   <div class="container">
@@ -56,7 +56,7 @@ echo  '<a href="' . sc_fs()->get_upgrade_url() . '">' . esc_html__( 'Upgrade Now
   </div>
 
   <div class="container">
-    <div id="top10"></div>    
+    <div id="gsc-top10"></div>    
   </div>
 
 </div>
@@ -69,7 +69,7 @@ echo  '<a href="' . sc_fs()->get_upgrade_url() . '">' . esc_html__( 'Upgrade Now
 <script src="https://apis.google.com/js/api.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/lodash.js/4.17.11/lodash.core.min.js"></script>
 
-<script>
+<script type="text/javascript">
 
 // global variables
 var access_token = "<?php 
@@ -80,3 +80,57 @@ echo  $options['site'] ;
 ?>";
 
 </script>
+
+<?php 
+if ( !sc_fs()->can_use_premium_code() ) {
+    ?>
+<script type="text/javascript">
+
+var period = jQuery('select[id=searchconsole-sel-period]').val();
+
+var chartQuery = {
+              'siteUrl': site,
+              'rowLimit': null,
+              'searchType': 'web',
+              'startDate': moment().subtract(period, 'days').format('YYYY-MM-DD'),
+              'endDate': moment().format('YYYY-MM-DD'),
+              'dimensions': ['date']
+          }
+
+var chartTable = {
+              'siteUrl': site,
+              'rowLimit': 10,
+              'searchType': 'web',
+              'startDate': moment().subtract(period, 'days').format('YYYY-MM-DD'),
+              'endDate': moment().format('YYYY-MM-DD'),
+              'dimensions': ['query']
+          }
+
+;(function( $ ) {
+    'use strict';
+
+    if(access_token){
+        gapi.load('client', start);
+    }
+
+    function start(){
+
+        $('#showSpinner').toggleClass('hidden');
+
+        gapi.client.load('webmasters', 'v3')
+            .then(function(){
+
+                gapi.auth.setToken({access_token:access_token})
+
+                getReport();
+                $('#showSpinner').toggleClass('hidden');
+            
+        })  
+
+    }
+
+})( jQuery );
+</script>
+
+<?php 
+}

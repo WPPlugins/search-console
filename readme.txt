@@ -5,7 +5,7 @@ Tags: search console, google search console, search console widget, search conso
 Requires at least: 3.0.1
 Requires PHP: 5.2.4
 Tested up to: 5.2.2
-Stable tag: 2.0.0
+Stable tag: 2.0.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -17,7 +17,7 @@ This plugin adds the verification code of **Google Search Console**, former **Go
 
 A nice full-width dashboard is provided out of the box. 
 
-**[Google Search Console for WordPress](https://tropicalseo.net)**
+**[Google Search Console for WordPress](https://www.tropicalseo.it/?utm_source=search-console-plugin&utm_medium=readme&utm_campaign=promo)**
 
 == Features == 
 
@@ -36,7 +36,7 @@ A nice full-width dashboard is provided out of the box.
  - Full report with all site errors
  - Superfast
 
-Check the **[demo](https://demo.tropicalseo.net/wp-admin)**
+Check the **[demo](https://www.tropicalseo.it/?utm_source=search-console-plugin&utm_medium=readme&utm_campaign=promo)**
 
 [youtube https://www.youtube.com/watch?v=r-BxQ_82sdM&t=]
 

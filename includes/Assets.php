@@ -84,12 +84,6 @@ class Assets {
                 'deps'      => [ 'jquery', 'searchconsole-vendor' ],
                 'version'   => filemtime( SEARCHCONSOLE_PATH . '/assets/js/admin.js' ),
                 'in_footer' => true
-            ],
-            'searchconsole-widget' => [
-                'src'       => SEARCHCONSOLE_ASSETS . '/js/gsc_widget.js',
-                'deps'      => [ 'jquery' ],
-                'version'   => filemtime( SEARCHCONSOLE_PATH . '/assets/js/gsc_widget.js' ),
-                'in_footer' => true
             ]
         ];
 
@@ -104,14 +98,14 @@ class Assets {
     public function get_styles() {
 
         $styles = [
+            'searchconsole-admin' => [
+                'src' =>  SEARCHCONSOLE_ASSETS . '/css/admin.css'
+            ],
             'searchconsole-style' => [
                 'src' =>  SEARCHCONSOLE_ASSETS . '/css/app.css'
             ],
-            'searchconsole-admin' => [
+            'searchconsole-vendors' => [
                 'src' =>  SEARCHCONSOLE_ASSETS . '/css/chunk-vendors.css'
-            ],
-            'searchconsole-admin-font' => [
-                'src' =>  SEARCHCONSOLE_ASSETS . '/css/fontello.css'
             ]
         ];
 

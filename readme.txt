@@ -3,9 +3,9 @@ Contributors: tropicalista, freemius
 Donate link: https://www.francescopepe.com/
 Tags: search console, google search console, search console widget, search console metatag, webmaster tools widget, webmaster tools, webmaster tools metatag
 Requires at least: 3.0.1
-Requires PHP: 5.4.0
-Tested up to: 5.5.1
-Stable tag: 2.0.7
+Requires PHP: 5.2.4
+Tested up to: 5.5.0
+Stable tag: 2.0.8
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -13,7 +13,7 @@ License URI: http://www.gnu.org/licenses/gpl-2.0.html
 == Description ==
 
 
-This plugin adds the verification code of **Google Search Console**, former **Google Webmaster Tools**, to your site and display your Search Console analytics data in the WordPress dashboard. You can see **Clicks**, **Posistions**, **CTR** and **Impressions**.
+This plugin display your Search Console analytics data in the WordPress dashboard and adds the verification code of **Google Search Console**, former **Google Webmaster Tools**, to your site. You can see **Clicks**, **Posistions**, **CTR** and **Impressions**.
 
 A nice full-width dashboard is provided out of the box. 
 

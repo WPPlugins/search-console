@@ -1,11 +1,11 @@
 === Search Console ===
-Contributors: tropicalista, freemius
+Contributors: tropicalista
 Donate link: https://www.francescopepe.com/
-Tags: search console, google search console, search console widget, search console metatag, webmaster tools widget, webmaster tools, webmaster tools metatag
+Tags: search console, google search console, search console widget, search console metatag
 Requires at least: 3.0.1
 Requires PHP: 5.2.4
-Tested up to: 5.5.0
-Stable tag: 2.2.2
+Tested up to: 5.5.3
+Stable tag: 2.2.3
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -16,8 +16,6 @@ License URI: http://www.gnu.org/licenses/gpl-2.0.html
 This plugin display your Search Console analytics data in the WordPress dashboard and adds the verification code of **Google Search Console**, former **Google Webmaster Tools**, to your site. You can see **Clicks**, **Posistions**, **CTR** and **Impressions**.
 
 A nice full-width dashboard is provided out of the box. 
-
-**[Google Search Console for WordPress](https://www.tropicalseo.it/?utm_source=search-console-plugin&utm_medium=readme&utm_campaign=promo)**
 
 == Features == 
 
@@ -36,8 +34,6 @@ A nice full-width dashboard is provided out of the box.
  - Full report with all site errors
  - Superfast
 
-Check the **[demo](https://www.tropicalseo.it/?utm_source=search-console-plugin&utm_medium=readme&utm_campaign=promo)**
-
 [youtube https://www.youtube.com/watch?v=r-BxQ_82sdM&t=]
 
 == Screenshots ==
@@ -53,6 +49,11 @@ Download from WordPress repository and give authorization with Google.
 
 
 == Changelog ==
+
+= 2.2.3 =
+
+* Changed the callback url to prevent conflict with other plugins
+* fixed wrong description on advanced settings
 
 = 2.0.0 =
 

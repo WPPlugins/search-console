@@ -1,7 +1,7 @@
 <?php
 
-$provider = require __DIR__ . '/provider.php';
+namespace Tropicalista\SearchConsole;
 
+$provider = (require __DIR__ . '/provider.php');
 unset($_SESSION['token'], $_SESSION['state']);
-
-header('Location: /');
+\header('Location: /');

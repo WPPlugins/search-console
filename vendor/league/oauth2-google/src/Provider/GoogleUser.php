@@ -1,14 +1,13 @@
 <?php
 
-namespace League\OAuth2\Client\Provider;
+namespace Tropicalista\SearchConsole\League\OAuth2\Client\Provider;
 
-class GoogleUser implements ResourceOwnerInterface
+class GoogleUser implements \Tropicalista\SearchConsole\League\OAuth2\Client\Provider\ResourceOwnerInterface
 {
     /**
      * @var array
      */
     protected $response;
-
     /**
      * @param array $response
      */
@@ -16,12 +15,10 @@ class GoogleUser implements ResourceOwnerInterface
     {
         $this->response = $response;
     }
-
     public function getId()
     {
         return $this->response['sub'];
     }
-
     /**
      * Get preferred display name.
      *
@@ -31,7 +28,6 @@ class GoogleUser implements ResourceOwnerInterface
     {
         return $this->response['name'];
     }
-
     /**
      * Get preferred first name.
      *
@@ -41,7 +37,6 @@ class GoogleUser implements ResourceOwnerInterface
     {
         return $this->response['given_name'];
     }
-
     /**
      * Get preferred last name.
      *
@@ -51,7 +46,6 @@ class GoogleUser implements ResourceOwnerInterface
     {
         return $this->response['family_name'];
     }
-
     /**
      * Get locale.
      *
@@ -59,12 +53,11 @@ class GoogleUser implements ResourceOwnerInterface
      */
     public function getLocale()
     {
-        if (array_key_exists('locale', $this->response)) {
+        if (\array_key_exists('locale', $this->response)) {
             return $this->response['locale'];
         }
         return null;
     }
-
     /**
      * Get email address.
      *
@@ -72,12 +65,11 @@ class GoogleUser implements ResourceOwnerInterface
      */
     public function getEmail()
     {
-        if (array_key_exists('email', $this->response)) {
+        if (\array_key_exists('email', $this->response)) {
             return $this->response['email'];
         }
         return null;
     }
-
     /**
      * Get hosted domain.
      *
@@ -85,12 +77,11 @@ class GoogleUser implements ResourceOwnerInterface
      */
     public function getHostedDomain()
     {
-        if (array_key_exists('hd', $this->response)) {
+        if (\array_key_exists('hd', $this->response)) {
             return $this->response['hd'];
         }
         return null;
     }
-
     /**
      * Get avatar image URL.
      *
@@ -98,12 +89,11 @@ class GoogleUser implements ResourceOwnerInterface
      */
     public function getAvatar()
     {
-        if (array_key_exists('picture', $this->response)) {
+        if (\array_key_exists('picture', $this->response)) {
             return $this->response['picture'];
         }
         return null;
     }
-
     /**
      * Get user data as an array.
      *

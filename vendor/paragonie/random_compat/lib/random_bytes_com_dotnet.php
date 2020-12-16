@@ -1,4 +1,7 @@
 <?php
+
+namespace Tropicalista\SearchConsole;
+
 /**
  * Random_* Compatibility Library
  * for using the new PHP 7 random_* API in PHP 5 projects
@@ -25,8 +28,7 @@
  * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
  * SOFTWARE.
  */
-
-if (!is_callable('random_bytes')) {
+if (!\is_callable('random_bytes')) {
     /**
      * Windows with PHP < 5.3.0 will not have the function
      * openssl_random_pseudo_bytes() available, so let's use
@@ -42,50 +44,38 @@ if (!is_callable('random_bytes')) {
     {
         try {
             /** @var int $bytes */
-            $bytes = RandomCompat_intval($bytes);
-        } catch (TypeError $ex) {
-            throw new TypeError(
-                'random_bytes(): $bytes must be an integer'
-            );
+            $bytes = \Tropicalista\SearchConsole\RandomCompat_intval($bytes);
+        } catch (\TypeError $ex) {
+            throw new \TypeError('random_bytes(): $bytes must be an integer');
         }
-
         if ($bytes < 1) {
-            throw new Error(
-                'Length must be greater than 0'
-            );
+            throw new \Error('Length must be greater than 0');
         }
-
         /** @var string $buf */
         $buf = '';
-        if (!class_exists('COM')) {
-            throw new Error(
-                'COM does not exist'
-            );
+        if (!\class_exists('COM')) {
+            throw new \Error('COM does not exist');
         }
         /** @var COM $util */
-        $util = new COM('CAPICOM.Utilities.1');
+        $util = new \COM('CAPICOM.Utilities.1');
         $execCount = 0;
-
         /**
          * Let's not let it loop forever. If we run N times and fail to
          * get N bytes of random data, then CAPICOM has failed us.
          */
         do {
-            $buf .= base64_decode((string) $util->GetRandom($bytes, 0));
-            if (RandomCompat_strlen($buf) >= $bytes) {
+            $buf .= \base64_decode((string) $util->GetRandom($bytes, 0));
+            if (\Tropicalista\SearchConsole\RandomCompat_strlen($buf) >= $bytes) {
                 /**
                  * Return our random entropy buffer here:
                  */
-                return (string) RandomCompat_substr($buf, 0, $bytes);
+                return (string) \Tropicalista\SearchConsole\RandomCompat_substr($buf, 0, $bytes);
             }
             ++$execCount;
         } while ($execCount < $bytes);
-
         /**
          * If we reach here, PHP has failed us.
          */
-        throw new Exception(
-            'Could not gather sufficient random data'
-        );
+        throw new \Exception('Could not gather sufficient random data');
     }
 }

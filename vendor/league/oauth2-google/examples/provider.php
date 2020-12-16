@@ -1,24 +1,19 @@
 <?php
 
+namespace Tropicalista\SearchConsole;
+
 require __DIR__ . '/../vendor/autoload.php';
-
-use League\OAuth2\Client\Provider\Google;
-
+use Tropicalista\SearchConsole\League\OAuth2\Client\Provider\Google;
 // Replace these with your token settings
 // Create a project at https://console.developers.google.com/
-$clientId     = 'your-client-id';
+$clientId = 'your-client-id';
 $clientSecret = 'your-client-secret';
-
 // Change this if you are not using the built-in PHP server
-$redirectUri  = 'http://localhost:8080/';
-
+$redirectUri = 'http://localhost:8080/';
 // Start the session
-session_start();
-
+\session_start();
 // Initialize the provider
-$provider = new Google(compact('clientId', 'clientSecret', 'redirectUri'));
-
+$provider = new \Tropicalista\SearchConsole\League\OAuth2\Client\Provider\Google(\compact('clientId', 'clientSecret', 'redirectUri'));
 // No HTML for demo, prevents any attempt at XSS
-header('Content-Type', 'text/plain');
-
+\header('Content-Type', 'text/plain');
 return $provider;

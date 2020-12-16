@@ -1,5 +1,6 @@
 <?php
-namespace GuzzleHttp\Exception;
+
+namespace Tropicalista\SearchConsole\GuzzleHttp\Exception;
 
 /**
  * @method string getMessage()
@@ -10,4 +11,6 @@ namespace GuzzleHttp\Exception;
  * @method array getTrace()
  * @method string getTraceAsString()
  */
-interface GuzzleException {}
+interface GuzzleException
+{
+}

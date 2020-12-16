@@ -1,4 +1,5 @@
 <?php
+
 /**
  * This file is part of the league/oauth2-client library
  *
@@ -11,15 +12,14 @@
  * @link https://packagist.org/packages/league/oauth2-client Packagist
  * @link https://github.com/thephpleague/oauth2-client GitHub
  */
-
-namespace League\OAuth2\Client\Grant;
+namespace Tropicalista\SearchConsole\League\OAuth2\Client\Grant;
 
 /**
  * Represents a client credentials grant.
  *
  * @link http://tools.ietf.org/html/rfc6749#section-1.3.4 Client Credentials (RFC 6749, §1.3.4)
  */
-class ClientCredentials extends AbstractGrant
+class ClientCredentials extends \Tropicalista\SearchConsole\League\OAuth2\Client\Grant\AbstractGrant
 {
     /**
      * @inheritdoc
@@ -28,7 +28,6 @@ class ClientCredentials extends AbstractGrant
     {
         return 'client_credentials';
     }
-
     /**
      * @inheritdoc
      */

@@ -1,4 +1,5 @@
 <?php
+
 /**
  * This file is part of the league/oauth2-client library
  *
@@ -11,15 +12,14 @@
  * @link https://packagist.org/packages/league/oauth2-client Packagist
  * @link https://github.com/thephpleague/oauth2-client GitHub
  */
-
-namespace League\OAuth2\Client\Grant;
+namespace Tropicalista\SearchConsole\League\OAuth2\Client\Grant;
 
 /**
  * Represents a refresh token grant.
  *
  * @link http://tools.ietf.org/html/rfc6749#section-6 Refreshing an Access Token (RFC 6749, §6)
  */
-class RefreshToken extends AbstractGrant
+class RefreshToken extends \Tropicalista\SearchConsole\League\OAuth2\Client\Grant\AbstractGrant
 {
     /**
      * @inheritdoc
@@ -28,14 +28,11 @@ class RefreshToken extends AbstractGrant
     {
         return 'refresh_token';
     }
-
     /**
      * @inheritdoc
      */
     protected function getRequiredRequestParameters()
     {
-        return [
-            'refresh_token',
-        ];
+        return ['refresh_token'];
     }
 }

@@ -1,4 +1,5 @@
 <?php
+
 /**
  * This file is part of the league/oauth2-client library
  *
@@ -11,15 +12,14 @@
  * @link https://packagist.org/packages/league/oauth2-client Packagist
  * @link https://github.com/thephpleague/oauth2-client GitHub
  */
-
-namespace League\OAuth2\Client\Grant;
+namespace Tropicalista\SearchConsole\League\OAuth2\Client\Grant;
 
 /**
  * Represents a resource owner password credentials grant.
  *
  * @link http://tools.ietf.org/html/rfc6749#section-1.3.3 Resource Owner Password Credentials (RFC 6749, §1.3.3)
  */
-class Password extends AbstractGrant
+class Password extends \Tropicalista\SearchConsole\League\OAuth2\Client\Grant\AbstractGrant
 {
     /**
      * @inheritdoc
@@ -28,15 +28,11 @@ class Password extends AbstractGrant
     {
         return 'password';
     }
-
     /**
      * @inheritdoc
      */
     protected function getRequiredRequestParameters()
     {
-        return [
-            'username',
-            'password',
-        ];
+        return ['username', 'password'];
     }
 }

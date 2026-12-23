@@ -4,66 +4,42 @@
 
 namespace Composer\Autoload;
 
-class ComposerStaticInit73a2337378e164ee4b84fdb10e5aa6fa
+class ComposerStaticInit1343e6f70e669db0a71ed2894a12ed28
 {
-    public static $files = array (
-        '7b11c4dc42b3b3023073cb14e519683c' => __DIR__ . '/..' . '/ralouphie/getallheaders/src/getallheaders.php',
-        'c964ee0ededf28c96ebd9db5099ef910' => __DIR__ . '/..' . '/guzzlehttp/promises/src/functions_include.php',
-        'a0edc8309cc5e1d60e3047b5df6b7052' => __DIR__ . '/..' . '/guzzlehttp/psr7/src/functions_include.php',
-        '5255c38a0faeba867671b61dfda6d864' => __DIR__ . '/..' . '/paragonie/random_compat/lib/random.php',
-        '37a3dc5111fe8f707ab4c132ef1dbc62' => __DIR__ . '/..' . '/guzzlehttp/guzzle/src/functions_include.php',
-    );
-
     public static $prefixLengthsPsr4 = array (
-        'T' => 
+        'A' =>
         array (
-            'Tropicalista\\SearchConsole\\Psr\\Http\\Message\\' => 44,
-            'Tropicalista\\SearchConsole\\League\\OAuth2\\Client\\' => 48,
-            'Tropicalista\\SearchConsole\\GuzzleHttp\\Psr7\\' => 43,
-            'Tropicalista\\SearchConsole\\GuzzleHttp\\Promise\\' => 46,
-            'Tropicalista\\SearchConsole\\GuzzleHttp\\' => 38,
-            'Tropicalista\\SearchConsole\\' => 27,
+            'Appsero\\' => 8,
         ),
     );
 
     public static $prefixDirsPsr4 = array (
-        'Tropicalista\\SearchConsole\\Psr\\Http\\Message\\' => 
+        'Appsero\\' =>
         array (
-            0 => __DIR__ . '/..' . '/psr/http-message/src',
-        ),
-        'Tropicalista\\SearchConsole\\League\\OAuth2\\Client\\' => 
-        array (
-            0 => __DIR__ . '/..' . '/league/oauth2-client/src',
-            1 => __DIR__ . '/..' . '/league/oauth2-google/src',
-        ),
-        'Tropicalista\\SearchConsole\\GuzzleHttp\\Psr7\\' => 
-        array (
-            0 => __DIR__ . '/..' . '/guzzlehttp/psr7/src',
-        ),
-        'Tropicalista\\SearchConsole\\GuzzleHttp\\Promise\\' => 
-        array (
-            0 => __DIR__ . '/..' . '/guzzlehttp/promises/src',
-        ),
-        'Tropicalista\\SearchConsole\\GuzzleHttp\\' => 
-        array (
-            0 => __DIR__ . '/..' . '/guzzlehttp/guzzle/src',
-        ),
-        'Tropicalista\\SearchConsole\\' => 
-        array (
-            0 => __DIR__ . '/../..' . '/includes',
+            0 => __DIR__ . '/..' . '/appsero/client/src',
         ),
     );
 
     public static $classMap = array (
+        'Appsero\\Client' => __DIR__ . '/..' . '/appsero/client/src/Client.php',
+        'Appsero\\Insights' => __DIR__ . '/..' . '/appsero/client/src/Insights.php',
+        'Appsero\\License' => __DIR__ . '/..' . '/appsero/client/src/License.php',
         'Composer\\InstalledVersions' => __DIR__ . '/..' . '/composer/InstalledVersions.php',
+        'Search_Console\\Admin' => __DIR__ . '/../..' . '/includes/class-admin.php',
+        'Search_Console\\Api' => __DIR__ . '/../..' . '/includes/class-api.php',
+        'Search_Console\\Dashboard_Widget' => __DIR__ . '/../..' . '/includes/class-dashboard-widget.php',
+        'Search_Console\\Encryption' => __DIR__ . '/../..' . '/includes/class-encryption.php',
+        'Search_Console\\Posts_Columns' => __DIR__ . '/../..' . '/includes/class-posts-columns.php',
+        'Search_Console\\Rest' => __DIR__ . '/../..' . '/includes/class-rest.php',
+        'Search_Console\\Settings' => __DIR__ . '/../..' . '/includes/class-settings.php',
     );
 
     public static function getInitializer(ClassLoader $loader)
     {
         return \Closure::bind(function () use ($loader) {
-            $loader->prefixLengthsPsr4 = ComposerStaticInit73a2337378e164ee4b84fdb10e5aa6fa::$prefixLengthsPsr4;
-            $loader->prefixDirsPsr4 = ComposerStaticInit73a2337378e164ee4b84fdb10e5aa6fa::$prefixDirsPsr4;
-            $loader->classMap = ComposerStaticInit73a2337378e164ee4b84fdb10e5aa6fa::$classMap;
+            $loader->prefixLengthsPsr4 = ComposerStaticInit1343e6f70e669db0a71ed2894a12ed28::$prefixLengthsPsr4;
+            $loader->prefixDirsPsr4 = ComposerStaticInit1343e6f70e669db0a71ed2894a12ed28::$prefixDirsPsr4;
+            $loader->classMap = ComposerStaticInit1343e6f70e669db0a71ed2894a12ed28::$classMap;
 
         }, null, ClassLoader::class);
     }
